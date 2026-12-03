@@ -47,6 +47,7 @@ Todo el contenido vive en `src/data/`. Para cambiar un texto no hace falta tocar
 
 | Archivo | Contenido |
 | --- | --- |
+| `src/data/v2.ts` | Titular del hero, credenciales, detalle de cada servicio, mapa de cobertura (obras y cantones), "Por qué nos eligen", "Para quién construimos" y textos de contacto |
 | `src/data/site.ts` | Contacto (WhatsApp, correo, horario, Calendly), redes, menú, textos del hero y de Nosotros, **cifras** (`valor: null` muestra "XX") |
 | `src/data/home.ts` | Por qué ConstruSur, Proceso, Valores, cinta (marquee), **testimonios** |
 | `src/data/servicios.ts` | Tarjetas del carrusel de servicios |
@@ -153,17 +154,22 @@ Los UTM y `fbclid`/`gclid` de la primera visita se guardan en `sessionStorage` y
 
 ```
 src/
-  app/                 páginas, layout, /api/lead, sitemap, robots, OG
+  app/                 páginas (/, /cotizador, /proyectos, /gracias, 404), layout,
+                       /api/lead, sitemap, robots, OG
   components/
-    sections/          Header, Hero, About, Services, WhyUs, Process, Projects,
-                       Testimonials, Team, Values, Faq, Contact, Footer
-    cotizador/         Cotizador, Desglose, SpecsTable, LeadForm, AnimatedNumber
-    ui/                Button, SectionTitle, Carousel, Accordion, Modal, Lightbox,
-                       Marquee, Counter, Field, Motion, Floating, DevBanner…
-  data/                ← contenido editable y configuración del cotizador
-  lib/                 cotizar (cálculo), pricing, lead (zod + correos), format,
-                       analytics, storage (UTM), whatsapp
+    v2/                diseño del sitio: Header, Hero, ServiceTabs, ProjectsSlider,
+                       CoverageMap, WhyUs, WhoWeBuild, Contact, Footer, MobileBar,
+                       Brand (logo), Buttons, fields, Modal, Illustrations
+    v2/cotizador/      V2Cotizador, V2CotizadorSection, V2LeadForm
+    ui/                piezas compartidas: Motion (reveal), BrandIcons, Lightbox,
+                       Modal, DevBanner, BlueprintLines
+    sections/HeroVideo.tsx, cotizador/AnimatedNumber.tsx
+  data/                ← contenido editable (v2.ts: textos propios del diseño,
+                       mapa de cobertura, "para quién")
+  lib/                 cotizar (cálculo), useCotizador, enviarLead, pricing,
+                       lead (zod + correos), format, analytics, storage, whatsapp
+public/brand/          logo oficial en SVG
 tests/                 cotizar.test.ts
 scripts/               optimize-images.mjs
-references/            referencia visual (no se publica)
+references/            referencias visuales (no se publican)
 ```
