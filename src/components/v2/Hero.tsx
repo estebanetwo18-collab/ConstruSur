@@ -4,7 +4,7 @@ import { BlueprintLines } from "@/components/ui/BlueprintLines";
 import { HeroVideo } from "@/components/sections/HeroVideo";
 import { v2Credenciales, v2Hero } from "@/data/v2";
 import { ArrowLink, BtnDiag } from "./Buttons";
-import { MONO_PATHS } from "./Brand";
+import { Monogram } from "./Brand";
 
 const ICON = { equipo: Users, reportes: ClipboardList, obras: Building2, zona: MapPinned } as const;
 const d = (i: number) => ({ "--i": i }) as React.CSSProperties;
@@ -39,11 +39,7 @@ export function V2Hero() {
           <BlueprintLines className="absolute -right-24 top-6 w-[1300px] max-w-none opacity-80" />
         </div>
         {/* Monograma de líneas tenue (como el triángulo de la referencia) */}
-        <svg viewBox="0 0 100 100" aria-hidden className="pointer-events-none absolute -bottom-16 right-[-6%] w-[58vw] max-w-[760px] text-v2-orange/25" fill="none" stroke="currentColor" strokeWidth={0.6}>
-          {MONO_PATHS.map((p) => (
-            <path key={p} d={p} />
-          ))}
-        </svg>
+        <Monogram variant="outline" strokeWidth={1.2} className="pointer-events-none absolute -bottom-10 right-[4%] h-[110%] text-v2-orange/25" />
 
         <div className="relative mx-auto flex min-h-[inherit] max-w-[1440px] flex-col justify-end px-5 pb-12 pt-24 sm:px-8 lg:px-12 lg:pb-16">
           <h1 id="v2-hero-titulo" className="v2-h hero-title-in text-[1.75rem] min-[400px]:text-[1.9rem] sm:text-6xl lg:text-[5.4rem]">

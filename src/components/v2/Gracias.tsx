@@ -6,7 +6,7 @@ import { dinero } from "@/lib/format";
 import { leerUltimoLeadRaw, type UltimoLead } from "@/lib/storage";
 import { MENSAJE_GENERAL, mensajeCotizacion, waLink } from "@/lib/whatsapp";
 import { ArrowLink, BtnDiag } from "./Buttons";
-import { MONO_PATHS } from "./Brand";
+import { Monogram } from "./Brand";
 
 /** /gracias de la versión B: misma lógica (sessionStorage + WhatsApp), otro diseño. */
 export function V2Gracias() {
@@ -33,11 +33,7 @@ export function V2Gracias() {
 
   return (
     <section aria-labelledby="v2-gracias-titulo" className="relative isolate overflow-hidden bg-v2-black">
-      <svg viewBox="0 0 100 100" aria-hidden className="absolute -right-24 bottom-0 -z-10 w-[70vw] max-w-[760px] text-v2-brown/50" fill="none" stroke="currentColor" strokeWidth={0.8}>
-        {MONO_PATHS.map((p) => (
-          <path key={p} d={p} />
-        ))}
-      </svg>
+      <Monogram variant="outline" strokeWidth={1.4} className="absolute -bottom-10 right-[4%] -z-10 h-[110%] text-v2-brown" />
       <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
         <h1 id="v2-gracias-titulo" className="v2-h hero-title-in max-w-4xl text-[2.6rem] sm:text-6xl lg:text-[5rem]">
           Gracias{nombre ? `, ${nombre}` : ""}. <span className="block text-v2-orange">Recibimos su solicitud.</span>

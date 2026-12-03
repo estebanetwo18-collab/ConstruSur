@@ -71,8 +71,8 @@ export function V2WhyUs() {
           </h2>
           <div className="relative mt-8 lg:mt-10">
             {/* Monograma de línea que se dibuja con el scroll, detrás del equipo */}
-            <div aria-hidden className="pointer-events-none absolute -right-6 -top-10 w-[62%] max-w-[380px] opacity-60" style={{ color: mix("#c9b3a1", "#e0925f", p) }}>
-              <Monogram progress={p} strokeWidth={7} className="w-full" />
+            <div aria-hidden className="pointer-events-none absolute -right-2 -top-24 h-[360px] opacity-70 lg:-top-32 lg:h-[460px]" style={{ color: mix("#c9b3a1", "#e0925f", p) }}>
+              <Monogram progress={p} strokeWidth={2} className="h-full w-auto" />
             </div>
             <p className="relative max-w-md text-[0.98rem] leading-relaxed text-v2-muted">
               Detrás de cada obra hay nombres y apellidos. {equipo.socios.map((s) => s.nombre).join(" y ")} dan la cara en cada proyecto: hable directamente con ellos.

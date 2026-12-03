@@ -8,7 +8,7 @@ import { enviarLead } from "@/lib/enviarLead";
 import { track } from "@/lib/analytics";
 import { MENSAJE_GENERAL, waLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
-import { MONO_PATHS } from "./Brand";
+import { Monogram } from "./Brand";
 import { V2Field, V2Honeypot, V2Select, v2Input } from "./fields";
 
 export function V2Contact() {
@@ -41,11 +41,7 @@ export function V2Contact() {
   return (
     <section id="contacto" aria-labelledby="v2-contacto-titulo" className="relative isolate overflow-hidden bg-v2-black">
       {/* Monograma enorme de fondo */}
-      <svg viewBox="0 0 100 100" aria-hidden className="absolute -right-[10%] top-1/2 -z-10 w-[85vw] max-w-[1100px] -translate-y-1/2 text-v2-brown/50 lg:left-[22%] lg:right-auto lg:w-[60vw]" fill="none" stroke="currentColor" strokeWidth={0.9}>
-        {MONO_PATHS.map((p) => (
-          <path key={p} d={p} />
-        ))}
-      </svg>
+      <Monogram variant="outline" strokeWidth={1.4} className="absolute right-[-4%] top-1/2 -z-10 h-[120%] -translate-y-1/2 text-v2-brown lg:left-[38%] lg:right-auto" />
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:px-12 lg:py-28">
         <div className="flex flex-col">
           <h2 id="v2-contacto-titulo" className="v2-h text-[2.4rem] sm:text-6xl lg:text-[4.2rem]" data-reveal>

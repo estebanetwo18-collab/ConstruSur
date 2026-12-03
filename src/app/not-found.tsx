@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 import { Motion } from "@/components/ui/Motion";
 import { BtnDiag, ArrowLink } from "@/components/v2/Buttons";
-import { MONO_PATHS } from "@/components/v2/Brand";
+import { Monogram } from "@/components/v2/Brand";
 
 export const metadata: Metadata = { title: "Página no encontrada", robots: { index: false } };
 
 export default function NotFound() {
   return (
     <section className="relative isolate flex min-h-[80svh] items-center overflow-hidden bg-v2-black px-5 py-24 sm:px-8 lg:px-12">
-      <svg viewBox="0 0 100 100" aria-hidden className="absolute -right-24 top-1/2 -z-10 w-[70vw] max-w-[760px] -translate-y-1/2 text-v2-brown/60" fill="none" stroke="currentColor" strokeWidth={0.8}>
-        {MONO_PATHS.map((p) => (
-          <path key={p} d={p} />
-        ))}
-      </svg>
+      <Monogram variant="outline" strokeWidth={1.4} className="absolute right-[4%] top-1/2 -z-10 h-[110%] -translate-y-1/2 text-v2-brown" />
       <div className="mx-auto w-full max-w-[1440px]">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-v2-orange">Error 404</p>
         <h1 className="v2-h mt-4 max-w-3xl text-[2.6rem] sm:text-6xl lg:text-[5rem]">
