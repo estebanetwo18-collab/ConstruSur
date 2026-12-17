@@ -2,6 +2,7 @@ import { Motion } from "@/components/ui/Motion";
 import { V2Hero } from "@/components/v2/Hero";
 import { V2ServiceTabs } from "@/components/v2/ServiceTabs";
 import { V2ProjectsSlider } from "@/components/v2/ProjectsSlider";
+import { V2ObraEnCurso } from "@/components/v2/ObraEnCurso";
 import { V2CoverageMap } from "@/components/v2/CoverageMap";
 import { V2WhyUs } from "@/components/v2/WhyUs";
 import { V2WhoWeBuild } from "@/components/v2/WhoWeBuild";
@@ -16,6 +17,7 @@ export default function Home() {
       <V2Hero />
       <V2ServiceTabs />
       <V2ProjectsSlider />
+      <V2ObraEnCurso />
       <V2CoverageMap />
       <V2WhyUs />
       <V2WhoWeBuild />

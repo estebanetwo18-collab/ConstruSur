@@ -7,8 +7,8 @@ import { Modal } from "./Modal";
 import type { Proyecto } from "@/data/proyectos";
 
 /** Galería con ficha del proyecto: teclado (←/→/Esc) y swipe. */
-export function Lightbox({ proyecto, onClose }: { proyecto: Proyecto | null; onClose: () => void }) {
-  const [i, setI] = useState(0);
+export function Lightbox({ proyecto, onClose, inicio = 0 }: { proyecto: Proyecto | null; onClose: () => void; inicio?: number }) {
+  const [i, setI] = useState(inicio);
   const touch = useRef<number | null>(null);
   const n = proyecto?.fotos.length ?? 0;
 
@@ -79,7 +79,7 @@ export function Lightbox({ proyecto, onClose }: { proyecto: Proyecto | null; onC
           <aside className="shrink-0 bg-ink p-5 sm:p-6 lg:w-[340px] lg:p-8">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="eyebrow">Proyecto</p>
+                <p className="eyebrow">{proyecto.etiqueta ?? "Proyecto"}</p>
                 <h2 id="lightbox-titulo" className="font-display mt-2 text-2xl font-medium sm:text-3xl">
                   {proyecto.nombre}
                 </h2>

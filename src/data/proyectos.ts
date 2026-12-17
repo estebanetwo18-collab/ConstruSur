@@ -12,6 +12,8 @@ export type Proyecto = {
   m2: string;
   plazo: string;
   anio: string;
+  /** Etiqueta opcional, p. ej. para proyectos en render 3D. */
+  etiqueta?: string;
   portada: string;
   fotos: { src: string; alt: string }[];
 };
@@ -23,6 +25,26 @@ export const proyectos = {
   titulo: ["Nuestros proyectos,", "en imágenes", "."] as const,
   intro: "Así se ve el nivel de acabado de nuestras obras. Abra un proyecto para recorrer la galería.",
   items: [
+    {
+      id: "una-planta",
+      nombre: "Casa de una planta",
+      ubicacion: PC, // TODO_CONSTRUSUR: confirmar ubicación
+      m2: PC,
+      plazo: "En construcción",
+      anio: "2026",
+      etiqueta: "Diseño 3D · obra en curso",
+      portada: "/img/proyectos/una-planta-fachada-acceso.webp",
+      fotos: [
+        { src: "/img/proyectos/una-planta-fachada-acceso.webp", alt: "Render de la fachada con acceso principal" },
+        { src: "/img/proyectos/una-planta-fachada-lateral.webp", alt: "Render de la fachada lateral con techo a un agua" },
+        { src: "/img/proyectos/una-planta-sala-cocina.webp", alt: "Render de la sala, comedor y cocina integrados" },
+        { src: "/img/proyectos/una-planta-comedor.webp", alt: "Render del comedor con puerta corrediza al jardín" },
+        { src: "/img/proyectos/una-planta-dormitorio-principal.webp", alt: "Render del dormitorio principal" },
+        { src: "/img/proyectos/una-planta-dormitorio.webp", alt: "Render del dormitorio secundario" },
+        { src: "/img/proyectos/una-planta-bano.webp", alt: "Render del baño con ducha de vidrio" },
+        { src: "/img/proyectos/una-planta-pilas.webp", alt: "Render del área de pilas techada" },
+      ],
+    },
     {
       id: "essential",
       nombre: "Residencia Santo Domingo",

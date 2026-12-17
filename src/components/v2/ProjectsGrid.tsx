@@ -20,15 +20,15 @@ export function V2ProjectsGrid() {
           </h1>
           <BtnDiag href="/cotizador">Cotice su proyecto</BtnDiag>
         </div>
-        <ul className="mt-14 grid gap-px bg-v2-brown md:grid-cols-3">
+        <ul className="mt-14 grid gap-px bg-v2-brown md:grid-cols-2 xl:grid-cols-4">
           {proyectos.items.map((p, i) => (
             <li key={p.id} className="bg-v2-black" data-reveal style={{ "--i": i } as React.CSSProperties}>
               <button type="button" onClick={() => setAbierto(p)} className="group block w-full text-left" aria-label={`${p.fotos.length} fotos: abrir galería de ${p.nombre}`}>
                 <span className="relative block aspect-[4/5] overflow-hidden">
-                  <Image src={p.portada} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-1000 ease-brand group-hover:scale-105" />
+                  <Image src={p.portada} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-1000 ease-brand group-hover:scale-105" />
                   <span className="absolute inset-0 bg-[linear-gradient(0deg,rgba(18,16,16,.9),transparent_55%)]" />
                   <span className="absolute inset-x-0 bottom-0 p-6">
-                    <span className="block text-xs font-bold uppercase tracking-[0.16em] text-v2-orange">Proyecto 0{i + 1}</span>
+                    <span className="block text-xs font-bold uppercase tracking-[0.16em] text-v2-orange">Proyecto 0{i + 1}{p.etiqueta ? ` · ${p.etiqueta}` : ""}</span>
                     <span className="v2-h mt-1 block text-2xl">{p.nombre}</span>
                     <span className="mt-1 block text-sm text-white/70">{p.ubicacion}</span>
                     <span className="v2-link mt-4">

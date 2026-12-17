@@ -40,7 +40,10 @@ export function V2ProjectsSlider() {
         </div>
 
         <div className="mt-auto pt-20" aria-live="polite">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-v2-orange">Proyecto 0{i + 1}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-v2-orange">
+            Proyecto 0{i + 1}
+            {p.etiqueta && <span className="ml-3 bg-v2-orange px-2 py-1 text-[0.65rem] tracking-[0.14em] text-v2-black">{p.etiqueta}</span>}
+          </p>
           <h3 key={p.id} className="v2-h hero-in mt-2 text-3xl sm:text-[2.6rem]">
             {p.nombre}
           </h3>
@@ -63,7 +66,7 @@ export function V2ProjectsSlider() {
 
         {/* Índice + controles */}
         <div className="mt-10 flex items-end gap-6 border-t border-white/15 pt-4">
-          <ol className="hidden flex-1 grid-cols-3 gap-6 md:grid">
+          <ol className="hidden flex-1 gap-6 md:grid" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
             {items.map((it, k) => (
               <li key={it.id}>
                 <button type="button" onClick={() => go(k)} aria-current={k === i} className={`w-full text-left text-sm font-semibold transition-colors ${k === i ? "text-white" : "text-white/55 hover:text-white"}`}>
