@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { contacto } from "@/data/site";
 import { v2Contacto } from "@/data/v2";
@@ -48,7 +49,12 @@ export function V2Contact() {
             {v2Contacto.titulo[0]} <span className="block text-v2-orange">{v2Contacto.titulo[1]}</span>
           </h2>
           <div className="mt-10 lg:mt-auto lg:pt-16" data-reveal>
-            <p className="max-w-sm text-[0.95rem] leading-relaxed text-white/70">{v2Contacto.texto}</p>
+            <div className="flex items-center gap-4">
+              <div className="relative h-24 w-[72px] shrink-0 overflow-hidden border border-v2-brown-line sm:h-28 sm:w-[84px]">
+                <Image src="/img/equipo/socios.webp" alt="Josué y Kenneth, socios de ConstruSur" fill sizes="84px" className="object-cover" />
+              </div>
+              <p className="max-w-sm text-[0.95rem] leading-relaxed text-white/70">{v2Contacto.texto}</p>
+            </div>
             <p className="mt-6 text-sm text-white/60">¿Prefiere hablar?</p>
             <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-2">
               <a href={tel} className="text-xl font-extrabold hover:text-v2-orange">
