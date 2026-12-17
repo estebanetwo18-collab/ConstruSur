@@ -14,6 +14,8 @@ export type Proyecto = {
   anio: string;
   /** Etiqueta opcional, p. ej. para proyectos en render 3D. */
   etiqueta?: string;
+  /** Datos técnicos adicionales para la ficha (etiqueta, valor). */
+  detalles?: [string, string][];
   portada: string;
   fotos: { src: string; alt: string }[];
 };
@@ -27,12 +29,17 @@ export const proyectos = {
   items: [
     {
       id: "una-planta",
-      nombre: "Casa de una planta",
-      ubicacion: PC, // TODO_CONSTRUSUR: confirmar ubicación
-      m2: PC,
+      nombre: "Casa San Ramón",
+      ubicacion: "San Ramón, Alajuela",
+      m2: "73 m²",
       plazo: "En construcción",
       anio: "2026",
       etiqueta: "Diseño 3D · obra en curso",
+      detalles: [
+        ["Paredes", "Block clase A"],
+        ["Estructura", "Columnas de concreto"],
+        ["Fundación", "Placa flotante"],
+      ],
       portada: "/img/proyectos/una-planta-fachada-acceso.webp",
       fotos: [
         { src: "/img/proyectos/una-planta-fachada-acceso.webp", alt: "Render de la fachada con acceso principal" },

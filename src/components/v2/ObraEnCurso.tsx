@@ -10,7 +10,7 @@ const Lightbox = dynamic(() => import("@/components/ui/Lightbox").then((m) => m.
 
 const ETAPAS = [
   { t: "Diseño y render 3D", estado: "hecho" },
-  { t: "Cimientos y losa", estado: "actual" },
+  { t: "Placa flotante de fundación", estado: "actual" },
   { t: "Obra gris", estado: "pendiente" },
   { t: "Acabados", estado: "pendiente" },
   { t: "Entrega", estado: "pendiente" },
@@ -77,9 +77,17 @@ export function V2ObraEnCurso() {
               Del render a la obra.
             </h2>
             <p className="mt-5 max-w-md text-white/70">
-              Antes de mover tierra, usted recorre su casa en 3D. Después la levantamos tal cual se aprobó. Así va hoy la{" "}
-              {proyecto.nombre.toLowerCase()}: cimientos armados y listos para la losa.
+              Antes de mover tierra, usted recorre su casa en 3D. Después la levantamos tal cual se aprobó. Así va hoy la casa de una planta en {proyecto.ubicacion.split(",")[0]}: placa flotante armada y lista para el colado.
             </p>
+
+            <dl className="mt-6 flex flex-wrap gap-px text-sm">
+              {[["Área", proyecto.m2], ...(proyecto.detalles ?? [])].map(([k, v]) => (
+                <div key={k} className="bg-v2-ink px-4 py-2.5">
+                  <dt className="text-[0.7rem] text-white/55">{k}</dt>
+                  <dd className="font-semibold">{v}</dd>
+                </div>
+              ))}
+            </dl>
 
             <ol className="mt-8 border-l border-white/15">
               {ETAPAS.map((e) => (
@@ -113,7 +121,7 @@ export function V2ObraEnCurso() {
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
                 poster="/img/obra/dron-poster.webp"
-                aria-label="Video de dron: cimientos armados de la casa de una planta"
+                aria-label="Video de dron: placa flotante armada de la Casa San Ramón"
                 className="absolute inset-0 size-full object-cover"
               />
               <span className="absolute left-3 top-3 flex items-center gap-2 bg-v2-black/75 px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] backdrop-blur">

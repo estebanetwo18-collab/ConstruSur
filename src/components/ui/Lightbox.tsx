@@ -29,6 +29,7 @@ export function Lightbox({ proyecto, onClose, inicio = 0 }: { proyecto: Proyecto
         ["Área", proyecto.m2],
         ["Plazo", proyecto.plazo],
         ["Año", proyecto.anio],
+        ...(proyecto.detalles ?? []),
       ]
     : [];
 
@@ -76,7 +77,7 @@ export function Lightbox({ proyecto, onClose, inicio = 0 }: { proyecto: Proyecto
             </p>
           </div>
 
-          <aside className="shrink-0 bg-ink p-5 sm:p-6 lg:w-[340px] lg:p-8">
+          <aside className="shrink-0 bg-ink p-5 sm:p-6 lg:w-[340px] lg:overflow-y-auto lg:p-8">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="eyebrow">{proyecto.etiqueta ?? "Proyecto"}</p>
@@ -96,7 +97,7 @@ export function Lightbox({ proyecto, onClose, inicio = 0 }: { proyecto: Proyecto
                 <X className="size-5" />
               </button>
             </div>
-            <dl className="mt-5 hidden grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid lg:mt-8 lg:grid-cols-1">
+            <dl className="mt-5 hidden grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid lg:mt-8">
               {ficha.map(([k, v]) => (
                 <div key={k} className="border-t border-cream/10 pt-3">
                   <dt className="text-xs uppercase tracking-[0.14em] text-cream/55">{k}</dt>
