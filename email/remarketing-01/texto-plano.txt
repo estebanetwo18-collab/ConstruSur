@@ -1,0 +1,59 @@
+*|MC_PREVIEW_TEXT|*
+
+Ver en el navegador: *|ARCHIVE|*
+
+CONSTRUCCIÓN RESIDENCIAL · COSTA RICA
+
+SU PROYECTO SIGUE EN PIE.
+
+Conversemos sobre lo que quiere construir y el presupuesto que necesita para hacerlo realidad.
+
+Agendar mi cita:
+https://calendly.com/construsur-sociointeligente/30min?utm_source=mailchimp&utm_medium=email&utm_campaign=remarketing_01&utm_content=hero
+
+------------------------------------------------------------
+
+*|IF:FNAME|*Hola, *|FNAME|*:*|ELSE:|*Hola:*|END:IF|*
+
+Hace un tiempo nos escribió porque quería construir o remodelar, y nos quedó pendiente conversar con calma.
+
+Sabemos que una obra no se decide de un día para otro. Hay que ver el diseño, los números y, sobre todo, con quién se va a construir.
+
+Por eso queremos invitarle a una cita con nuestro equipo. Nos cuenta en qué punto está su proyecto, vemos juntos el presupuesto y usted decide si damos el siguiente paso.
+
+EN LA CITA VEMOS
+
+01  Su idea. Qué quiere construir, dónde y para cuándo.
+02  Su presupuesto. Qué inversión tiene en mente y qué alcance permite.
+03  El siguiente paso. Cómo funciona el anteproyecto, donde recibe el diseño preliminar y el presupuesto por partida.
+
+CONFIABILIDAD, NO PRECIO.
+
+- Un equipo a cargo de su obra, de principio a fin
+- Reportes semanales del avance
+- Presupuesto por partida, con transparencia total
+
+Con gusto le atendemos,
+Josué y Kenneth
+ConstruSur S.A.
+
+------------------------------------------------------------
+
+CONVERSEMOS HOY.
+
+Agendar mi cita:
+https://calendly.com/construsur-sociointeligente/30min?utm_source=mailchimp&utm_medium=email&utm_campaign=remarketing_01&utm_content=cierre
+
+¿Prefiere WhatsApp? Escríbanos al 7222-9812:
+https://wa.me/50672229812?text=Hola%2C%20recib%C3%AD%20su%20correo%20y%20quiero%20conversar%20sobre%20mi%20proyecto.
+
+------------------------------------------------------------
+
+Correo: construsurdigital@gmail.com
+Instagram: https://www.instagram.com/construsur_s.a
+Sitio web: https://constru-sur.vercel.app/?utm_source=mailchimp&utm_medium=email&utm_campaign=remarketing_01&utm_content=pie
+
+Recibe este correo porque nos contactó por un proyecto de construcción o remodelación.
+ConstruSur S.A. · *|LIST:ADDRESS|*
+
+Darse de baja: *|UNSUB|*
