@@ -7,16 +7,8 @@ const P: Pricing = {
   area: { min: 40, max: 1000 },
   tipoCambio: { valor: 500, fecha: "01/01/2026" },
   precios: {
-    nueva: {
-      essential: { min: 400_000, max: 500_000 },
-      prestige: { min: 600_000, max: 700_000 },
-      prime: { min: 900_000, max: 1_200_000 },
-    },
-    remodelacion: {
-      essential: { min: 300_000, max: 400_000 },
-      prestige: { min: 450_000, max: 550_000 },
-      prime: { min: 700_000, max: 900_000 },
-    },
+    nueva: { min: 400_000, max: 500_000 },
+    remodelacion: { min: 300_000, max: 400_000 },
   },
   consultoria: [
     { id: "estudios", label: "Estudios preliminares", pct: 0.5 },
@@ -50,7 +42,7 @@ describe("validarArea", () => {
 });
 
 describe("cotizar — mínimos y máximos", () => {
-  const res = cotizar({ m2: 100, tipo: "nueva", linea: "essential", moneda: "CRC" }, P)!;
+  const res = cotizar({ m2: 100, tipo: "nueva", moneda: "CRC" }, P)!;
 
   it("construcción = m² × precio/m²", () => {
     expect(res.construccion).toEqual({ min: 40_000_000, max: 50_000_000 });
@@ -79,44 +71,42 @@ describe("cotizar — mínimos y máximos", () => {
   });
 
   it("el mínimo nunca supera al máximo", () => {
-    for (const linea of ["essential", "prestige", "prime"] as const) {
-      for (const tipo of ["nueva", "remodelacion"] as const) {
-        const x = cotizar({ m2: 250, tipo, linea, moneda: "CRC" }, P)!;
-        expect(x.total.min).toBeLessThanOrEqual(x.total.max);
-      }
+    for (const tipo of ["nueva", "remodelacion"] as const) {
+      const x = cotizar({ m2: 250, tipo, moneda: "CRC" }, P)!;
+      expect(x.total.min).toBeLessThanOrEqual(x.total.max);
     }
   });
 
   it("límites de área: 40 y 1000 m² calculan; fuera de rango devuelve null", () => {
-    expect(cotizar({ m2: 40, tipo: "nueva", linea: "prime", moneda: "CRC" }, P)!.construccion.min).toBe(36_000_000);
-    expect(cotizar({ m2: 1000, tipo: "nueva", linea: "prime", moneda: "CRC" }, P)!.construccion.max).toBe(1_200_000_000);
-    expect(cotizar({ m2: 20, tipo: "nueva", linea: "prime", moneda: "CRC" }, P)).toBeNull();
-    expect(cotizar({ m2: 5000, tipo: "nueva", linea: "prime", moneda: "CRC" }, P)).toBeNull();
+    expect(cotizar({ m2: 40, tipo: "nueva", moneda: "CRC" }, P)!.construccion.min).toBe(16_000_000);
+    expect(cotizar({ m2: 1000, tipo: "nueva", moneda: "CRC" }, P)!.construccion.max).toBe(500_000_000);
+    expect(cotizar({ m2: 20, tipo: "nueva", moneda: "CRC" }, P)).toBeNull();
+    expect(cotizar({ m2: 5000, tipo: "nueva", moneda: "CRC" }, P)).toBeNull();
   });
 });
 
 describe("cotizar — moneda", () => {
   it("convierte a dólares con el tipo de cambio", () => {
-    const crc = cotizar({ m2: 200, tipo: "nueva", linea: "prestige", moneda: "CRC" }, P)!;
-    const usd = cotizar({ m2: 200, tipo: "nueva", linea: "prestige", moneda: "USD" }, P)!;
+    const crc = cotizar({ m2: 200, tipo: "nueva", moneda: "CRC" }, P)!;
+    const usd = cotizar({ m2: 200, tipo: "nueva", moneda: "USD" }, P)!;
     expect(usd.moneda).toBe("USD");
     close(usd.construccion.min, crc.construccion.min / 500);
     close(usd.total.max, crc.total.max / 500);
-    close(usd.precioM2.min, 1_200);
+    close(usd.precioM2.min, 800);
   });
   it("sin tipo de cambio válido no calcula en dólares", () => {
     const sinFx = { ...P, tipoCambio: { valor: 0, fecha: "" } };
-    expect(cotizar({ m2: 100, tipo: "nueva", linea: "prime", moneda: "USD" }, sinFx)).toBeNull();
-    expect(cotizar({ m2: 100, tipo: "nueva", linea: "prime", moneda: "CRC" }, sinFx)).not.toBeNull();
+    expect(cotizar({ m2: 100, tipo: "nueva", moneda: "USD" }, sinFx)).toBeNull();
+    expect(cotizar({ m2: 100, tipo: "nueva", moneda: "CRC" }, sinFx)).not.toBeNull();
   });
 });
 
 describe("cotizar — remodelación vs. nueva", () => {
-  it("usa la tabla de precios del tipo de obra", () => {
-    const nueva = cotizar({ m2: 120, tipo: "nueva", linea: "prestige", moneda: "CRC" }, P)!;
-    const remo = cotizar({ m2: 120, tipo: "remodelacion", linea: "prestige", moneda: "CRC" }, P)!;
-    expect(remo.construccion).toEqual({ min: 54_000_000, max: 66_000_000 });
-    expect(nueva.construccion).toEqual({ min: 72_000_000, max: 84_000_000 });
+  it("usa el precio del tipo de obra", () => {
+    const nueva = cotizar({ m2: 120, tipo: "nueva", moneda: "CRC" }, P)!;
+    const remo = cotizar({ m2: 120, tipo: "remodelacion", moneda: "CRC" }, P)!;
+    expect(remo.construccion).toEqual({ min: 36_000_000, max: 48_000_000 });
+    expect(nueva.construccion).toEqual({ min: 48_000_000, max: 60_000_000 });
     expect(remo.total.max).toBeLessThan(nueva.total.max);
   });
 });

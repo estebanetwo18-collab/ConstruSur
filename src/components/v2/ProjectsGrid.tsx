@@ -28,7 +28,7 @@ export function V2ProjectsGrid() {
                   <Image src={p.portada} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-1000 ease-brand group-hover:scale-105" />
                   <span className="absolute inset-0 bg-[linear-gradient(0deg,rgba(18,16,16,.9),transparent_55%)]" />
                   <span className="absolute inset-x-0 bottom-0 p-6">
-                    <span className="block text-xs font-bold uppercase tracking-[0.16em] text-v2-orange">Línea {p.linea}</span>
+                    <span className="block text-xs font-bold uppercase tracking-[0.16em] text-v2-orange">Proyecto 0{i + 1}</span>
                     <span className="v2-h mt-1 block text-2xl">{p.nombre}</span>
                     <span className="mt-1 block text-sm text-white/70">{p.ubicacion}</span>
                     <span className="v2-link mt-4">

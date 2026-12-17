@@ -7,7 +7,7 @@ import { V2Footer } from "@/components/v2/Footer";
 export const metadata: Metadata = {
   title: "Cotizador de construcción en línea — Costa Rica",
   description:
-    "Calcule en segundos un rango de inversión para construir o remodelar su casa en la GAM: construcción, diseño y consultoría, permisos e IVA. Líneas Essential, Prestige y Prime.",
+    "Calcule en segundos un rango de inversión para construir o remodelar su casa en la GAM: construcción, diseño y consultoría, permisos e IVA.",
   alternates: { canonical: "/cotizador" },
   openGraph: {
     url: "/cotizador",

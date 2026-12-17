@@ -3,7 +3,7 @@ import { DevBanner } from "@/components/ui/DevBanner";
 import { resolverHitos, resolverPricing } from "@/lib/pricing";
 import { V2Cotizador } from "./V2Cotizador";
 
-const PASOS = ["Metros cuadrados", "Tipo de obra", "Línea", "Moneda"];
+const PASOS = ["Metros cuadrados", "Tipo de obra", "Moneda"];
 
 /** Cotizador destacado: banner con foto arriba y la calculadora montada encima. */
 export function V2CotizadorSection({ asPage = false }: { asPage?: boolean }) {

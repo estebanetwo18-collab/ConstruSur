@@ -13,7 +13,6 @@ export function mensajeCotizacion(r: {
   nombre?: string;
   m2: number;
   tipoObra: string;
-  linea: string;
   moneda: Moneda;
   min?: number;
   max?: number;
@@ -23,5 +22,5 @@ export function mensajeCotizacion(r: {
     r.min !== undefined && r.max !== undefined
       ? ` El cotizador me dio un rango de ${dineroCorto(r.min, r.moneda)} a ${dineroCorto(r.max, r.moneda)} (IVA incluido).`
       : "";
-  return `${saludo} Coticé ${r.m2} m², ${r.tipoObra.toLowerCase()}, línea ${r.linea}.${rango} Me gustaría conversar sobre el anteproyecto.`;
+  return `${saludo} Coticé ${r.m2} m², ${r.tipoObra.toLowerCase()}.${rango} Me gustaría conversar sobre el anteproyecto.`;
 }

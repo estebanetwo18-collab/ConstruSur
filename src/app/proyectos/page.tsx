@@ -5,7 +5,7 @@ import { V2Footer } from "@/components/v2/Footer";
 
 export const metadata: Metadata = {
   title: "Proyectos",
-  description: "Proyectos de ConstruSur en las líneas Essential, Prestige y Prime.",
+  description: "Proyectos residenciales de ConstruSur en la Gran Área Metropolitana.",
   alternates: { canonical: "/proyectos" },
 };
 

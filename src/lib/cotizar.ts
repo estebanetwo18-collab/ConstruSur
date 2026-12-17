@@ -2,14 +2,14 @@
  * Cálculo del cotizador — función pura, sin dependencias de React ni del DOM.
  * Se usa en el navegador (cálculo en vivo) y en /api/lead (resumen por correo).
  */
-import type { Linea, Moneda, TipoObra } from "@/data/cotizador.config";
+import type { Moneda, TipoObra } from "@/data/cotizador.config";
 
 export type Rango = { min: number; max: number };
 
 export type Pricing = {
   area: { min: number; max: number };
   tipoCambio: { valor: number; fecha: string };
-  precios: Record<TipoObra, Record<Linea, Rango>>;
+  precios: Record<TipoObra, Rango>;
   consultoria: { id: string; label: string; pct: number }[];
   institucionales: { id: string; label: string; pct: number; nota?: string }[];
   ivaPct: number;
@@ -18,7 +18,6 @@ export type Pricing = {
 export type CotizacionInput = {
   m2: number;
   tipo: TipoObra;
-  linea: Linea;
   moneda: Moneda;
 };
 
@@ -62,7 +61,7 @@ const suma = (...rs: Rango[]): Rango => ({
 export function cotizar(input: CotizacionInput, p: Pricing): Resultado | null {
   const v = validarArea(input.m2, p.area);
   if (!v.ok) return null;
-  const precio = p.precios[input.tipo]?.[input.linea];
+  const precio = p.precios[input.tipo];
   if (!precio) return null;
   if (input.moneda === "USD" && !(p.tipoCambio.valor > 0)) return null;
 

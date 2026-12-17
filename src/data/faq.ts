@@ -8,11 +8,11 @@ export const faq = {
   items: [
     {
       q: "¿Cuánto cuesta construir por metro cuadrado?",
-      a: "Depende de la línea (Essential, Prestige o Prime), del tipo de obra, del terreno y de los acabados. En nuestro cotizador puede obtener un rango referencial en segundos; el precio final se confirma en el anteproyecto, con un presupuesto detallado por partida.",
+      a: "Depende del tipo de obra (nueva o remodelación), del terreno y de los acabados. En nuestro cotizador puede obtener un rango referencial en segundos; el precio final se confirma en el anteproyecto, con un presupuesto detallado por partida.",
     },
     {
-      q: "¿Qué incluye cada línea?",
-      a: "Las tres líneas comparten el mismo estándar estructural y el mismo equipo a cargo. Cambia el nivel de acabados y de personalización: Essential es accesible y sin atajos, Prestige permite personalizar distribución y acabados, y Prime está pensada para proyectos insignia. En el cotizador puede ver la tabla de lo que incluye cada una.",
+      q: "¿Qué incluye el precio de una obra?",
+      a: "Cada presupuesto se arma por partida: estructura, paredes, pisos, baños, cocina, electricidad, ventanería, cielos, pintura y exteriores, con los acabados que usted elija. Todo queda detallado en el anteproyecto antes de firmar.",
     },
     {
       q: "¿Cuánto tarda una obra?",

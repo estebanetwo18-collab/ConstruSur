@@ -25,7 +25,6 @@ export function Lightbox({ proyecto, onClose }: { proyecto: Proyecto | null; onC
   const foto = proyecto?.fotos[i];
   const ficha = proyecto
     ? [
-        ["Línea", proyecto.linea],
         ["Ubicación", proyecto.ubicacion],
         ["Área", proyecto.m2],
         ["Plazo", proyecto.plazo],
@@ -80,7 +79,7 @@ export function Lightbox({ proyecto, onClose }: { proyecto: Proyecto | null; onC
           <aside className="shrink-0 bg-ink p-5 sm:p-6 lg:w-[340px] lg:p-8">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="eyebrow">Línea {proyecto.linea}</p>
+                <p className="eyebrow">Proyecto</p>
                 <h2 id="lightbox-titulo" className="font-display mt-2 text-2xl font-medium sm:text-3xl">
                   {proyecto.nombre}
                 </h2>

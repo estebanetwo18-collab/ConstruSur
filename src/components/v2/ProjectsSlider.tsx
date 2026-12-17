@@ -40,14 +40,14 @@ export function V2ProjectsSlider() {
         </div>
 
         <div className="mt-auto pt-20" aria-live="polite">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-v2-orange">Línea {p.linea}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-v2-orange">Proyecto 0{i + 1}</p>
           <h3 key={p.id} className="v2-h hero-in mt-2 text-3xl sm:text-[2.6rem]">
             {p.nombre}
           </h3>
           <dl className="mt-4 flex flex-wrap gap-px text-sm">
             {[
               ["Ubicación", p.ubicacion],
-              ["Línea", p.linea],
+              ["Plazo", p.plazo],
               ["Año", p.anio],
             ].map(([k, v]) => (
               <div key={k} className="bg-v2-black/75 px-4 py-2.5 backdrop-blur">

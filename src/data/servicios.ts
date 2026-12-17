@@ -1,44 +1,36 @@
-/** Servicios / líneas (carrusel de la home). */
+/** Servicios (tabs de la home). */
 
-export type ServicioIcon = "essential" | "prestige" | "prime" | "remodelacion" | "diseno" | "llave";
+export type ServicioIcon = "nueva" | "remodelacion" | "ampliacion" | "diseno" | "llave";
 
 export const servicios = {
-  eyebrow: "Líneas y servicios",
-  titulo: ["Tres formas de construir,", "un mismo estándar", "."] as const,
+  eyebrow: "Servicios",
+  titulo: ["Lo que construimos,", "con un mismo estándar", "."] as const,
   intro:
-    "Usted elige el nivel de personalización y acabado. La responsabilidad de nuestro equipo y el estándar de obra no cambian en ninguna línea.",
+    "Cada proyecto se diseña a la medida de su presupuesto. La responsabilidad de nuestro equipo y el estándar de obra son siempre los mismos.",
   items: [
     {
-      id: "essential",
-      icon: "essential" as ServicioIcon,
-      titulo: "Essential",
-      texto: "Calidad accesible, sin atajos en materiales ni estructura.",
+      id: "nueva",
+      icon: "nueva" as ServicioIcon,
+      titulo: "Construcción nueva",
+      texto: "Su casa desde cero, sin atajos en materiales ni estructura.",
       img: "/img/proyectos/essential-fachada-frontal.webp",
-      linea: "essential",
-    },
-    {
-      id: "prestige",
-      icon: "prestige" as ServicioIcon,
-      titulo: "Prestige",
-      texto: "Medio-alto, con distribución y acabados personalizables.",
-      img: "/img/proyectos/prestige-exterior-piscina.webp",
-      linea: "prestige",
-    },
-    {
-      id: "prime",
-      icon: "prime" as ServicioIcon,
-      titulo: "Prime",
-      texto: "Lujo y detalle para proyectos insignia.",
-      img: "/img/proyectos/prime-terraza.webp",
-      linea: "prime",
+      tipo: "nueva" as "nueva" | "remodelacion" | null,
     },
     {
       id: "remodelacion",
       icon: "remodelacion" as ServicioIcon,
       titulo: "Remodelación",
-      texto: "Renovamos y ampliamos su casa con el mismo orden de una obra nueva.",
+      texto: "Renovamos su casa con el mismo orden de una obra nueva.",
       img: "/img/obra/carpintero.webp",
-      linea: null,
+      tipo: "remodelacion" as "nueva" | "remodelacion" | null,
+    },
+    {
+      id: "ampliacion",
+      icon: "ampliacion" as ServicioIcon,
+      titulo: "Ampliación",
+      texto: "Más espacio para su familia, integrado a lo que ya tiene.",
+      img: "/img/proyectos/prestige-exterior-piscina.webp",
+      tipo: "remodelacion" as "nueva" | "remodelacion" | null,
     },
     {
       id: "diseno",
@@ -46,7 +38,7 @@ export const servicios = {
       titulo: "Diseño y consultoría",
       texto: "Anteproyecto, planos y dirección técnica con números reales.",
       img: "/img/obra/planos.webp",
-      linea: null,
+      tipo: null as "nueva" | "remodelacion" | null,
     },
     {
       id: "llave",
@@ -54,7 +46,7 @@ export const servicios = {
       titulo: "Llave en mano",
       texto: "Nos encargamos de todo: usted recibe su casa lista para habitar.",
       img: "/img/proyectos/prime-cocina.webp",
-      linea: null,
+      tipo: "nueva" as "nueva" | "remodelacion" | null,
     },
   ],
 };

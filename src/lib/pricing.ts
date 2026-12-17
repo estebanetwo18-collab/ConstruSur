@@ -4,7 +4,7 @@
  *  · Si quedan y estamos en desarrollo → valores DEMO_DEV (modo "demo").
  *  · Si quedan y estamos en producción → null (el cotizador no muestra montos).
  */
-import { cotizadorConfig as C, DEMO_DEV, TODO, type Linea, type TipoObra } from "@/data/cotizador.config";
+import { cotizadorConfig as C, DEMO_DEV, TODO, type TipoObra } from "@/data/cotizador.config";
 import type { Pricing } from "./cotizar";
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
@@ -12,21 +12,13 @@ const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFin
 export function pendientesCotizador(): string[] {
   const p: string[] = [];
   if (!isNum(C.tipoCambio.valor) || C.tipoCambio.fecha === TODO) p.push("Tipo de cambio y fecha");
-  for (const tipo of Object.keys(C.precios) as TipoObra[]) {
-    for (const linea of Object.keys(C.precios[tipo]) as Linea[]) {
-      const x = C.precios[tipo][linea];
-      if (!isNum(x.min) || !isNum(x.max)) {
-        p.push("Precios por m² (línea y tipo de obra)");
-        break;
-      }
-    }
-    if (p.includes("Precios por m² (línea y tipo de obra)")) break;
+  if ((Object.keys(C.precios) as TipoObra[]).some((t) => !isNum(C.precios[t].min) || !isNum(C.precios[t].max))) {
+    p.push("Precios por m² (por tipo de obra)");
   }
   if (C.consultoria.some((i) => !isNum(i.pct))) p.push("% de diseño y consultoría");
   if (C.institucionales.some((i) => !isNum(i.pct))) p.push("% de pagos institucionales");
   if (!isNum(C.ivaPct)) p.push("IVA");
   if (C.hitos.some((h) => !isNum(h.pct))) p.push("Hitos de pago");
-  if (!C.especificacionesConfirmadas) p.push("Especificaciones por línea");
   return p;
 }
 
@@ -34,7 +26,7 @@ export type PricingState = { pricing: Pricing | null; demo: boolean; pendientes:
 
 export function resolverPricing(env: string | undefined = process.env.NODE_ENV): PricingState {
   const pendientes = pendientesCotizador();
-  const preciosPendientes = pendientes.some((x) => x !== "Hitos de pago" && x !== "Especificaciones por línea");
+  const preciosPendientes = pendientes.some((x) => x !== "Hitos de pago");
 
   if (!preciosPendientes) {
     return {

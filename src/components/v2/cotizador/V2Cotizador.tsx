@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown, Info } from "lucide-react";
-import { cotizadorConfig as C, LINEAS, TIPOS_OBRA, type Moneda } from "@/data/cotizador.config";
+import { cotizadorConfig as C, TIPOS_OBRA, type Moneda } from "@/data/cotizador.config";
 import type { Pricing, Resultado } from "@/lib/cotizar";
 import { dinero, pct } from "@/lib/format";
 import { track } from "@/lib/analytics";
@@ -76,7 +76,6 @@ export function V2Cotizador({ pricing, demo, hitos, nivel = 3 }: Props) {
   const c = useCotizador(pricing);
   const { resultado: r, moneda } = c;
   const [desglose, setDesglose] = useState(false);
-  const [specs, setSpecs] = useState(false);
   const [pagos, setPagos] = useState(false);
   const H = nivel === 2 ? "h2" : "h3";
   const pctSlider = c.m2 !== null ? ((c.m2 - C.area.min) / (C.area.max - C.area.min)) * 100 : 0;
@@ -127,37 +126,11 @@ export function V2Cotizador({ pricing, demo, hitos, nivel = 3 }: Props) {
             <V2Segmented name="v2-tipo" labelledBy="v2p-2" value={c.tipo} onChange={c.setTipo} options={TIPOS_OBRA.map((t) => ({ id: t.id, label: t.nombre }))} />
           </Paso>
 
-          <Paso n={3} titulo="Línea">
-            <div role="radiogroup" aria-labelledby="v2p-3" className="grid gap-px bg-v2-brown sm:grid-cols-3">
-              {LINEAS.map((l) => {
-                const sel = c.linea === l.id;
-                return (
-                  <label
-                    key={l.id}
-                    className={`relative cursor-pointer p-4 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-white ${
-                      sel ? "bg-v2-brown text-white shadow-[inset_0_-3px_0_var(--v2-orange)]" : "bg-v2-brown-card text-white/80 hover:bg-v2-brown/60"
-                    }`}
-                  >
-                    <input type="radio" name="v2-linea" value={l.id} checked={sel} onChange={() => c.setLinea(l.id)} className="sr-only" />
-                    <span className="flex items-center justify-between">
-                      <span className="text-lg font-extrabold tracking-[-0.02em]">{l.nombre}</span>
-                      <span aria-hidden className={`size-4 border-2 ${sel ? "border-v2-orange bg-v2-orange" : "border-white/40"}`} />
-                    </span>
-                    <span className="mt-1 block text-[0.8rem] leading-snug text-white/60">{l.resumen}</span>
-                  </label>
-                );
-              })}
-            </div>
-            <button type="button" onClick={() => setSpecs(true)} className="v2-link mt-4 text-v2-orange">
-              Ver qué incluye cada línea <span aria-hidden className="v2-tri" />
-            </button>
-          </Paso>
-
-          <Paso n={4} titulo="Moneda">
+          <Paso n={3} titulo="Moneda">
             <div className="flex flex-wrap items-center gap-4">
               <V2Segmented
                 name="v2-moneda"
-                labelledBy="v2p-4"
+                labelledBy="v2p-3"
                 className="w-40"
                 value={moneda}
                 onChange={c.setMoneda}
@@ -185,7 +158,7 @@ export function V2Cotizador({ pricing, demo, hitos, nivel = 3 }: Props) {
             {r ? (
               <>
                 <p className="mt-1 text-sm text-white/60">
-                  {r.input.m2} m² · {c.nombreTipo} · {c.nombreLinea}
+                  {r.input.m2} m² · {c.nombreTipo}
                 </p>
                 <p className="mt-6 text-sm text-white/60">Desde</p>
                 <p className="v2-h text-[2.2rem] sm:text-[2.7rem]">
@@ -205,7 +178,7 @@ export function V2Cotizador({ pricing, demo, hitos, nivel = 3 }: Props) {
                     aria-controls="v2-desglose"
                     onClick={() => {
                       setDesglose((v) => !v);
-                      if (!desglose) track("cotizador_desglose", { linea: c.linea, tipo: c.tipo });
+                      if (!desglose) track("cotizador_desglose", { tipo: c.tipo });
                     }}
                     className="flex h-11 items-center justify-center gap-2 border border-white/30 text-sm font-bold hover:border-v2-orange hover:text-v2-orange"
                   >
@@ -244,7 +217,7 @@ export function V2Cotizador({ pricing, demo, hitos, nivel = 3 }: Props) {
           <div className="overflow-hidden" inert={!desglose}>
             <div className="border-t-2 border-v2-orange bg-v2-ink p-5 sm:p-8">
               <H className="v2-h text-2xl">Desglose de la estimación</H>
-              <p className="mt-1 text-sm text-white/60">{r.input.m2} m² · {c.nombreTipo} · Línea {c.nombreLinea} · {moneda === "CRC" ? "Colones" : "Dólares"}</p>
+              <p className="mt-1 text-sm text-white/60">{r.input.m2} m² · {c.nombreTipo} · {moneda === "CRC" ? "Colones" : "Dólares"}</p>
               <div className="mt-5"><Desglose r={r} /></div>
             </div>
           </div>
@@ -259,43 +232,13 @@ export function V2Cotizador({ pricing, demo, hitos, nivel = 3 }: Props) {
 
       <div id="v2-lead" className="anchor mt-10">
         <V2LeadForm
-          cotizacion={{ m2: c.m2 ?? C.area.inicial, tipo: c.tipo, linea: c.linea, moneda }}
+          cotizacion={{ m2: c.m2 ?? C.area.inicial, tipo: c.tipo, moneda }}
           resumen={r ? { min: r.total.min, max: r.total.max } : null}
           nombreTipo={c.nombreTipo}
-          nombreLinea={c.nombreLinea}
           demo={demo}
           nivel={nivel}
         />
       </div>
-
-      <V2Modal open={specs} onClose={() => setSpecs(false)} titulo="Qué incluye cada línea" wide>
-        {!C.especificacionesConfirmadas && <p className="mb-4 bg-[#c0392b]/20 px-3 py-2 text-xs font-semibold text-[#ffb3a8]">Valores de ejemplo, pendientes de confirmar por ConstruSur.</p>}
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[420px] text-sm">
-            <caption className="sr-only">Qué incluye cada línea, por partida</caption>
-            <thead>
-              <tr>
-                <th scope="col" className="pb-3 text-left text-xs uppercase tracking-[0.12em] text-white/60">Partida</th>
-                {LINEAS.map((l) => (
-                  <th key={l.id} scope="col" className={`pb-3 pt-2 text-center font-extrabold ${l.id === c.linea ? "bg-v2-brown text-v2-orange" : ""}`}>{l.nombre}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {C.partidas.map((p) => (
-                <tr key={p.id} className="border-t border-v2-brown">
-                  <th scope="row" className="py-2.5 text-left font-medium">{p.label}</th>
-                  {LINEAS.map((l) => (
-                    <td key={l.id} className={`py-2.5 text-center ${l.id === c.linea ? "bg-v2-brown" : ""}`}>
-                      {C.especificaciones[l.id][p.id] ? <span className="font-bold text-v2-orange" aria-label="Incluido">✓</span> : <span className="text-white/40" aria-label="No incluido">—</span>}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </V2Modal>
 
       <V2Modal open={pagos} onClose={() => setPagos(false)} titulo="Formas de pago">
         <p className="text-sm text-white/70">Los pagos se realizan por hitos de avance verificables, definidos en el contrato.</p>

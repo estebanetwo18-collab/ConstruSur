@@ -19,7 +19,7 @@ export const site = {
   legalName: "ConstruSur S.A.",
   tagline: "Proyectos con Propósito",
   description:
-    "Constructora residencial en Costa Rica. Un equipo completo a cargo de cada obra, reportes semanales y transparencia total. Líneas Essential, Prestige y Prime.",
+    "Constructora residencial en Costa Rica. Un equipo completo a cargo de cada obra, reportes semanales y transparencia total. Construcción nueva, remodelación, ampliación y llave en mano.",
   locale: "es_CR",
   country: "Costa Rica",
   region: "Gran Área Metropolitana (GAM)",

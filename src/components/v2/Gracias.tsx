@@ -27,7 +27,7 @@ export function V2Gracias() {
   const r = lead?.resumen;
   const montos = !!r && r.max > 0;
   const wa = waLink(
-    r ? mensajeCotizacion({ nombre: lead?.nombre, m2: r.m2, tipoObra: r.tipoObra, linea: r.linea, moneda: r.moneda, min: montos ? r.min : undefined, max: montos ? r.max : undefined }) : MENSAJE_GENERAL,
+    r ? mensajeCotizacion({ nombre: lead?.nombre, m2: r.m2, tipoObra: r.tipoObra, moneda: r.moneda, min: montos ? r.min : undefined, max: montos ? r.max : undefined }) : MENSAJE_GENERAL,
   );
   const nombre = lead?.nombre?.split(" ")[0];
 
@@ -53,11 +53,10 @@ export function V2Gracias() {
         {r && (
           <div className="hero-in mt-10 max-w-xl border-t-2 border-v2-orange bg-v2-ink p-6 sm:p-8" style={{ "--i": 3 } as React.CSSProperties}>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-v2-orange">Resumen de su cotización</p>
-            <dl className="mt-4 grid grid-cols-3 gap-px bg-v2-brown text-sm">
+            <dl className="mt-4 grid grid-cols-2 gap-px bg-v2-brown text-sm">
               {[
                 ["Área", `${r.m2} m²`],
                 ["Obra", r.tipoObra],
-                ["Línea", r.linea],
               ].map(([k, v]) => (
                 <div key={k} className="bg-v2-ink p-3">
                   <dt className="text-white/55">{k}</dt>

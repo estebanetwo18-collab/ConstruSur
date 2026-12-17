@@ -29,7 +29,7 @@ export function V2ServiceTabs() {
     <section id="servicios" aria-labelledby="v2-serv-titulo" className="bg-v2-light text-v2-black">
       <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-16 sm:px-8 lg:px-12 lg:pb-14 lg:pt-24">
         <h2 id="v2-serv-titulo" className="v2-h max-w-3xl text-[2.2rem] sm:text-5xl lg:text-[3.6rem]" data-reveal>
-          Tres líneas y tres servicios, bajo un mismo estándar.
+          Lo que construimos, bajo un mismo estándar.
         </h2>
       </div>
 
@@ -107,8 +107,8 @@ export function V2ServiceTabs() {
                       ))}
                     </ul>
                     <div className="mt-7">
-                      <ArrowLink href={s.linea ? `/cotizador?linea=${s.linea}` : "/#contacto"} className="text-v2-orange-ink">
-                        {s.linea ? `Cotizar ${s.titulo}` : "Ver más"}
+                      <ArrowLink href={s.tipo ? `/cotizador?tipo=${s.tipo}` : "/#contacto"} className="text-v2-orange-ink">
+                        {s.tipo ? "Cotizar este servicio" : "Conversemos"}
                       </ArrowLink>
                     </div>
                   </div>

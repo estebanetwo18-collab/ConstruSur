@@ -47,7 +47,6 @@ export type UltimoLead = {
   resumen?: {
     m2: number;
     tipoObra: string;
-    linea: string;
     moneda: "CRC" | "USD";
     min: number;
     max: number;

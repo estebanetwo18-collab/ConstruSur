@@ -8,7 +8,6 @@
 export type Proyecto = {
   id: string;
   nombre: string;
-  linea: "Essential" | "Prestige" | "Prime";
   ubicacion: string;
   m2: string;
   plazo: string;
@@ -21,57 +20,54 @@ const PC = "Por confirmar";
 
 export const proyectos = {
   eyebrow: "Proyectos",
-  titulo: ["Essential, Prestige y Prime,", "en imágenes", "."] as const,
-  intro: "Así se ve el nivel de acabado de cada línea. Abra un proyecto para recorrer la galería.",
+  titulo: ["Nuestros proyectos,", "en imágenes", "."] as const,
+  intro: "Así se ve el nivel de acabado de nuestras obras. Abra un proyecto para recorrer la galería.",
   items: [
     {
       id: "essential",
-      nombre: "Residencia Essential",
-      linea: "Essential",
+      nombre: "Residencia Santo Domingo",
       ubicacion: "Santo Domingo de Heredia", // TODO_CONSTRUSUR: confirmar
       m2: PC,
       plazo: PC,
       anio: PC,
       portada: "/img/proyectos/essential-fachada-atardecer.webp",
       fotos: [
-        { src: "/img/proyectos/essential-fachada-atardecer.webp", alt: "Fachada al atardecer, línea Essential" },
-        { src: "/img/proyectos/essential-fachada-frontal.webp", alt: "Fachada frontal, línea Essential" },
-        { src: "/img/proyectos/essential-exterior.webp", alt: "Exterior y jardín, línea Essential" },
-        { src: "/img/proyectos/essential-sala.webp", alt: "Sala, línea Essential" },
-        { src: "/img/proyectos/essential-bano.webp", alt: "Baño, línea Essential" },
+        { src: "/img/proyectos/essential-fachada-atardecer.webp", alt: "Fachada al atardecer" },
+        { src: "/img/proyectos/essential-fachada-frontal.webp", alt: "Fachada frontal" },
+        { src: "/img/proyectos/essential-exterior.webp", alt: "Exterior y jardín" },
+        { src: "/img/proyectos/essential-sala.webp", alt: "Sala" },
+        { src: "/img/proyectos/essential-bano.webp", alt: "Baño" },
       ],
     },
     {
       id: "prestige",
-      nombre: "Residencia Prestige",
-      linea: "Prestige",
+      nombre: "Residencia Sabanilla",
       ubicacion: "Sabanilla de Montes de Oca", // TODO_CONSTRUSUR: confirmar
       m2: PC,
       plazo: PC,
       anio: PC,
       portada: "/img/proyectos/prestige-exterior-piscina.webp",
       fotos: [
-        { src: "/img/proyectos/prestige-exterior-piscina.webp", alt: "Exterior con piscina, línea Prestige" },
-        { src: "/img/proyectos/prestige-sala.webp", alt: "Sala, línea Prestige" },
-        { src: "/img/proyectos/prestige-dormitorio.webp", alt: "Dormitorio, línea Prestige" },
-        { src: "/img/proyectos/prestige-bano.webp", alt: "Baño, línea Prestige" },
+        { src: "/img/proyectos/prestige-exterior-piscina.webp", alt: "Exterior con piscina" },
+        { src: "/img/proyectos/prestige-sala.webp", alt: "Sala" },
+        { src: "/img/proyectos/prestige-dormitorio.webp", alt: "Dormitorio" },
+        { src: "/img/proyectos/prestige-bano.webp", alt: "Baño" },
       ],
     },
     {
       id: "prime",
-      nombre: "Residencia Prime",
-      linea: "Prime",
+      nombre: "Residencia GAM",
       ubicacion: "Gran Área Metropolitana", // TODO_CONSTRUSUR: confirmar
       m2: PC,
       plazo: PC,
       anio: PC,
       portada: "/img/proyectos/prime-exterior-piscina.webp",
       fotos: [
-        { src: "/img/proyectos/prime-exterior-piscina.webp", alt: "Exterior con piscina, línea Prime" },
-        { src: "/img/proyectos/prime-terraza.webp", alt: "Terraza, línea Prime" },
-        { src: "/img/proyectos/prime-cocina.webp", alt: "Cocina, línea Prime" },
-        { src: "/img/proyectos/prime-dormitorio.webp", alt: "Dormitorio, línea Prime" },
-        { src: "/img/proyectos/prime-bano.webp", alt: "Baño, línea Prime" },
+        { src: "/img/proyectos/prime-exterior-piscina.webp", alt: "Exterior con piscina" },
+        { src: "/img/proyectos/prime-terraza.webp", alt: "Terraza" },
+        { src: "/img/proyectos/prime-cocina.webp", alt: "Cocina" },
+        { src: "/img/proyectos/prime-dormitorio.webp", alt: "Dormitorio" },
+        { src: "/img/proyectos/prime-bano.webp", alt: "Baño" },
       ],
     },
   ] satisfies Proyecto[],

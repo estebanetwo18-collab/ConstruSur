@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Linea, Moneda, TipoObra } from "@/data/cotizador.config";
+import type { Moneda, TipoObra } from "@/data/cotizador.config";
 import { enviarLead } from "@/lib/enviarLead";
 import { V2Field, V2Honeypot, V2Select } from "../fields";
 
@@ -29,14 +29,12 @@ export function V2LeadForm({
   cotizacion,
   resumen,
   nombreTipo,
-  nombreLinea,
   demo,
   nivel = 3,
 }: {
-  cotizacion: { m2: number; tipo: TipoObra; linea: Linea; moneda: Moneda };
+  cotizacion: { m2: number; tipo: TipoObra; moneda: Moneda };
   resumen: { min: number; max: number } | null;
   nombreTipo: string;
-  nombreLinea: string;
   demo: boolean;
   nivel?: 2 | 3;
 }) {
@@ -74,9 +72,9 @@ export function V2LeadForm({
       {
         nombre: d.nombre,
         tipo: "cotizacion",
-        resumen: { m2: cotizacion.m2, tipoObra: nombreTipo, linea: nombreLinea, moneda: cotizacion.moneda, min: resumen?.min ?? 0, max: resumen?.max ?? 0, demo },
+        resumen: { m2: cotizacion.m2, tipoObra: nombreTipo, moneda: cotizacion.moneda, min: resumen?.min ?? 0, max: resumen?.max ?? 0, demo },
       },
-      { origen: "cotizador", linea: cotizacion.linea, tipo: cotizacion.tipo, m2: cotizacion.m2 },
+      { origen: "cotizador", tipo: cotizacion.tipo, m2: cotizacion.m2 },
     );
     router.push("/gracias");
   }
@@ -93,7 +91,7 @@ export function V2LeadForm({
         {resumen && (
           <p className="mt-5 border-l-[3px] border-v2-orange bg-v2-brown-card p-4 text-sm">
             <span className="block font-bold">Su estimación</span>
-            {cotizacion.m2} m² · {nombreTipo} · {nombreLinea}
+            {cotizacion.m2} m² · {nombreTipo}
           </p>
         )}
       </div>

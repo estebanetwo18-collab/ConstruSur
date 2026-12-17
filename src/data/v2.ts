@@ -25,20 +25,15 @@ export const v2Credenciales = [
 
 /** Detalle de cada tab de servicios (se cruza con /src/data/servicios.ts por id). */
 export const v2Servicios: Record<string, { titulo: string; parrafo: string; vinetas: [string, string, string] }> = {
-  essential: {
-    titulo: "Línea Essential",
-    parrafo: "Construcción residencial de calidad accesible, sin atajos en materiales ni estructura, con el mismo acompañamiento cercano de nuestro equipo.",
-    vinetas: ["Presupuesto por partida desde el anteproyecto", "Materiales y estructura sin atajos", "Reportes semanales de avance"],
+  nueva: {
+    titulo: "Construcción nueva",
+    parrafo: "Construimos su casa desde cero, a la medida de su lote y su presupuesto, sin atajos en materiales ni estructura y con el mismo equipo de principio a fin.",
+    vinetas: ["Presupuesto por partida desde el anteproyecto", "Diseño y acabados definidos junto a usted", "Reportes semanales de avance"],
   },
-  prestige: {
-    titulo: "Línea Prestige",
-    parrafo: "Nivel medio-alto con espacio real para personalizar distribución, acabados y detalles, con control estricto de presupuesto y cronograma.",
-    vinetas: ["Distribución definida junto a usted", "Acabados personalizables", "Cronograma por hitos verificables"],
-  },
-  prime: {
-    titulo: "Línea Prime",
-    parrafo: "Máximo nivel de lujo y detalle. Proyectos insignia donde cada decisión de diseño, material y ejecución recibe atención directa del equipo.",
-    vinetas: ["Diseño y materiales de alto nivel", "Atención directa de los socios", "Supervisión técnica permanente"],
+  ampliacion: {
+    titulo: "Ampliación",
+    parrafo: "Sumamos espacio a su casa (un cuarto, una segunda planta, una terraza) integrándolo a lo existente, con permisos y orden técnico.",
+    vinetas: ["Revisión estructural de lo existente", "Permisos y planos al día", "Obra por etapas, pensando en quienes viven ahí"],
   },
   remodelacion: {
     titulo: "Remodelación",
@@ -127,7 +122,7 @@ export const v2ParaQuien = {
   titulo: "Para quién construimos: de la casa familiar a la residencia insignia.",
   items: [
     { id: "unifamiliar", titulo: "Casa unifamiliar", texto: "Su casa, diseñada y construida a la medida" },
-    { id: "lujo", titulo: "Residencia de lujo", texto: "Proyectos insignia de la línea Prime" },
+    { id: "lujo", titulo: "Residencia de alto nivel", texto: "Diseño y acabados a la medida" },
     { id: "remodelacion", titulo: "Remodelación", texto: "Renovación completa o por etapas" },
     { id: "ampliacion", titulo: "Ampliación", texto: "Más espacio sin perder el orden" },
     { id: "condominio", titulo: "Condominio / townhouse", texto: "Conjuntos residenciales pequeños" },
