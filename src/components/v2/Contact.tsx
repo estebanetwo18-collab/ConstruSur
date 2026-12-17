@@ -49,10 +49,16 @@ export function V2Contact() {
             {v2Contacto.titulo[0]} <span className="block text-v2-orange">{v2Contacto.titulo[1]}</span>
           </h2>
           <div className="mt-10 lg:mt-auto lg:pt-16" data-reveal>
-            <div className="flex items-center gap-4">
-              <div className="relative h-24 w-[72px] shrink-0 overflow-hidden border border-v2-brown-line sm:h-28 sm:w-[84px]">
-                <Image src="/img/equipo/socios.webp" alt="Josué y Kenneth, socios de ConstruSur" fill sizes="84px" className="object-cover" />
-              </div>
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:gap-7">
+              <figure className="w-full max-w-[260px] shrink-0 bg-v2-ink sm:w-[200px] lg:w-[220px]">
+                <div className="relative aspect-[356/484] overflow-hidden">
+                  <Image src="/img/equipo/socios.webp" alt="Josué y Kenneth, socios de ConstruSur, con casco en obra" fill sizes="(min-width: 1024px) 220px, (min-width: 640px) 200px, 260px" quality={75} className="object-cover" />
+                </div>
+                <figcaption className="border-t-2 border-v2-orange px-4 py-3">
+                  <span className="block text-sm font-bold">Josué y Kenneth</span>
+                  <span className="block text-xs text-white/60">Socios fundadores</span>
+                </figcaption>
+              </figure>
               <p className="max-w-sm text-[0.95rem] leading-relaxed text-white/70">{v2Contacto.texto}</p>
             </div>
             <p className="mt-6 text-sm text-white/60">¿Prefiere hablar?</p>
