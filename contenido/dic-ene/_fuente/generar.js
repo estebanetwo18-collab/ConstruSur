@@ -146,7 +146,7 @@ add("03-construir-y-dormir-en-paz", [
     ${logo("t", C.cream)}<div class="col" style="bottom:150px;color:${C.cream}"><div class="d" style="font-size:108px">Construir y <span class="acc">dormir en paz:</span> sí se puede.</div></div>${swipe()}</div>` },
   `<div class="s dark grid">${logo("t")}<div class="col mid" style="padding-top:40px"><div class="eyebrow acc">Antes de empezar</div><div class="d" style="font-size:80px;margin-top:16px;margin-bottom:44px">Tres cosas claras, <span class="acc">firmadas.</span></div>
    ${[["contrato", "Contrato", "Alcance, materiales y responsables, por escrito."], ["crono", "Cronograma por hitos", "Cada etapa con su fecha."], ["pagos", "Pagos por hitos", "Usted paga conforme la obra avanza."]].map(([ic, t, d]) => `<div style="display:flex;flex-direction:column;align-items:center;padding:22px 0">${icon[ic]}<div class="d" style="font-size:50px;margin-top:12px">${t}</div><div style="font-size:30px;margin-top:8px;color:${C.soft}">${d}</div></div>`).join("")}</div></div>`,
-  { video: { tipo: "banda", ss: 9 }, html: `<div class="s cream" style="${mascara}">
+  { video: { tipo: "banda", ss: 0 }, html: `<div class="s cream" style="${mascara}">
     ${logo("t")}<div class="col" style="top:210px"><div class="eyebrow acc">Y cada semana</div></div>
     <div class="col" style="top:${BANDA_Y + 608 + 50}px"><div class="d" style="font-size:76px">Véalo con <span class="acc">sus propios ojos.</span></div><div class="body" style="margin-top:16px;font-size:32px">Fotos, avance y gasto en su reporte.</div></div></div>` },
   cierre("dark", `Usted disfruta el proceso. <span class="acc">Nosotros le informamos.</span>`),
@@ -193,20 +193,24 @@ const ff = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { st
 const DUR = 8;
 
 function video(spec, overlay, out) {
-  const enc = ["-r", "30", "-t", String(DUR), "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", out];
+  // El dron se grabó a 24 cps: se exporta igual para no duplicar cuadros. Los renders, a 30 cps.
+  const fps = spec.tipo === "kenburns" ? 30 : 24;
+  const enc = ["-r", String(fps), "-t", String(DUR), "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", out];
   if (spec.tipo === "banda") {
     // Video completo de 1080×608 (sin recortar) en una banda al centro del arte
-    ff(["-f", "lavfi", "-i", `color=c=0x121010:s=${W}x${H}:d=${DUR}`, "-ss", String(spec.ss), "-i", VIDEO, "-i", overlay,
+    ff(["-f", "lavfi", "-i", `color=c=0x121010:s=${W}x${H}:r=24:d=${DUR}`, "-ss", String(spec.ss), "-i", VIDEO, "-i", overlay,
       "-filter_complex", `[1:v]scale=1080:608:flags=lanczos,setsar=1[v];[0:v][v]overlay=0:${BANDA_Y}:shortest=1[b];[b][2:v]overlay=0:0,format=yuv420p`, ...enc]);
   } else if (spec.tipo === "fondo") {
     ff(["-ss", String(spec.ss), "-i", VIDEO, "-i", overlay,
       "-filter_complex", `[0:v]crop=576:720:352:0,scale=${W}:${H}:flags=lanczos,setsar=1[v];[v][1:v]overlay=0:0,format=yuv420p`, ...enc]);
   } else if (spec.tipo === "kenburns") {
-    // Acercamiento lento sobre el render (1600×1200 → recorte 4:5)
+    // Acercamiento lento sobre el render, calculado a 4× la resolución final y reducido
+    // al final, para que el movimiento sea continuo (sin saltos de un píxel). Con aceleración suave.
     const frames = DUR * 30;
     const cx = Math.max(0, Math.min(640, Math.round(1600 * spec.x - 480)));
+    const z = `1+0.08*(1-cos(PI*on/${frames}))/2`;
     ff(["-loop", "1", "-i", path.join(SRC, spec.img), "-i", overlay,
-      "-filter_complex", `[0:v]crop=960:1200:${cx}:0,scale=2160:2700:flags=lanczos,zoompan=z='1+0.10*on/${frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=${W}x${H}:fps=30,setsar=1[v];[v][1:v]overlay=0:0,format=yuv420p`, ...enc]);
+      "-filter_complex", `[0:v]crop=960:1200:${cx}:0,scale=4320:5400:flags=lanczos,zoompan=z='${z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=4320x5400:fps=30,scale=${W}:${H}:flags=lanczos,setsar=1[v];[v][1:v]overlay=0:0,format=yuv420p`, ...enc]);
   }
 }
 
