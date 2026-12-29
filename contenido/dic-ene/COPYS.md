@@ -1,6 +1,17 @@
 # ConstruSur · Contenidos estáticos Diciembre–Enero
 
-9 piezas (28 imágenes) para Instagram y Facebook. Formato 4:5, 1080 × 1350 px. Cada carpeta lleva el número del contenido en la guía de BOLD.
+9 publicaciones para Instagram y Facebook: 24 imágenes (PNG) y 5 videos (MP4 de 8 segundos, sin audio). Formato 4:5, 1080 × 1350 px. Cada carpeta lleva el número del contenido en la guía de BOLD.
+
+**Mezcla de formatos:**
+- Carruseles con video: 03, 05 y 07. En Instagram se suben en el mismo carrusel junto a las imágenes, en el orden del archivo.
+- Carruseles solo con fotos: 01, 02, 08 y 09.
+- Publicaciones únicas: 06 y 10.
+
+**Reglas de diseño aplicadas:**
+- Logo siempre centrado, arriba o abajo según el arte.
+- Llamado a la acción siempre en el centro del arte.
+- Información centrada.
+- Sin contador de láminas, sin redes y sin dirección web en las piezas.
 
 - Los carruseles se suben en el orden del nombre del archivo (`-1`, `-2`, …).
 - Los textos de las piezas salen de la guía de grabación y del sitio web.
@@ -45,7 +56,7 @@ Hashtags base, para todas las piezas (se pueden rotar):
 
 ## 05 · ¿Render o foto real?
 
-**Archivos:** `05-render-o-foto-real/05-1.png` a `05-4.png` (carrusel de 4)
+**Archivos:** `05-render-o-foto-real/`: 05-1.mp4 (video), 05-2.png, 05-3.mp4 (video), 05-4.png
 
 **Texto de la publicación:**
 > ¿Render o foto real? Deslice y descúbralo.
@@ -54,7 +65,7 @@ Hashtags base, para todas las piezas (se pueden rotar):
 >
 > ¿Hacemos real el suyo? Cotice hoy: enlace en la biografía.
 
-**Texto alternativo:** 1) Render de la fachada de la Casa San Ramón. 2) El mismo render, marcado como render. 3) Foto real de dron de la obra hoy. 4) Cierre con llamado a cotizar.
+**Texto alternativo:** 1) Video: acercamiento lento al render de la fachada. 2) El mismo render, marcado como render. 3) Video real de dron de la obra hoy. 4) Cierre con llamado a cotizar.
 
 ## 01 · Quién responde por su casa
 
@@ -84,7 +95,7 @@ Hashtags base, para todas las piezas (se pueden rotar):
 
 ## 03 · Construir y dormir en paz
 
-**Archivos:** `03-construir-y-dormir-en-paz/03-1.png` a `03-3.png`
+**Archivos:** `03-construir-y-dormir-en-paz/`: 03-1.mp4 (video), 03-2.png, 03-3.mp4 (video), 03-4.png
 
 **Texto de la publicación:**
 > Construir y dormir en paz: sí se puede.
@@ -98,7 +109,7 @@ Hashtags base, para todas las piezas (se pueden rotar):
 
 ## 07 · Tres cosas que reviso siempre en una obra
 
-**Archivos:** `07-tres-cosas-que-reviso/07-1.png` a `07-3.png`
+**Archivos:** `07-tres-cosas-que-reviso/`: 07-1.png, 07-2.mp4 (video), 07-3.png
 
 **Texto de la publicación:**
 > Cuando Josué llega a una obra, siempre revisa tres cosas:
@@ -152,11 +163,3 @@ Hashtags base, para todas las piezas (se pueden rotar):
 **Consejo:** respondan cada comentario. Funciona bien publicarlo junto al video 10 de Josué y Kenneth.
 
 ---
-
-### Para regenerar o editar las piezas
-
-Los textos están en `_fuente/generar.js`. Después de editar, desde la raíz del repositorio:
-
-```bash
-node contenido/dic-ene/_fuente/generar.js
-```
